@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>de_piastowskie | Marcin Bagieński</title>
+<meta name="description" content="de_piastowskie. Autorska mapa do Counter-Strike 1.6 stworzona przez Marcina Bagieńskiego.">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090b10;
+  color: #eee;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 8%;
+  background: #11151e;
+  border-bottom: 2px solid #e52b2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 25px; font-weight: bold; }
+.logo span { color: #ed3030; }
+nav a {
+  color: #ddd;
+  text-decoration: none;
+  margin-left: 22px;
+}
+nav a:hover { color: #ed3030; }
+.hero {
+  min-height: 570px;
+  padding: 50px 8%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.15)),
+  url('baner.png') center/cover no-repeat;
+}
+.hero-content { max-width: 650px; }
+.tag {
+  color: #ff4545;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+h1 { font-size: clamp(42px,7vw,76px); margin: 15px 0; }
+h1 span { color: #ed3030; }
+.hero p { font-size: 19px; line-height: 1.7; }
+.button {
+  display: inline-block;
+  background: #d92323;
+  color: white;
+  padding: 15px 28px;
+  margin-top: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+}
+.button:hover { background: #ff3939; }
+section { padding: 65px 8%; }
+h2 { font-size: 32px; }
+h2 span { color: #ed3030; }
+.description { max-width: 850px; line-height: 1.8; color: #bbb; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 18px;
+  margin-top: 35px;
+}
+.stat {
+  background: #151a24;
+  padding: 25px;
+  border: 1px solid #303747;
+  border-radius: 8px;
+}
+.stat strong { color: #ed3030; font-size: 25px; }
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #777;
+  background: #11151e;
+  border-top: 1px solid #303747;
+}
+@media(max-width:600px) {
+  header { flex-direction: column; gap: 18px; }
+  nav a { margin: 0 8px; }
+  .hero { min-height: 480px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">CS <span>1.6</span> MAPS</div>
+  <nav>
+    <a href="#home">Start</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#autor">Autor</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">COUNTER-STRIKE 1.6</div>
+    <h1>de_<span>piastowskie</span></h1>
+    <p>
+      Poznaj autorską mapę inspirowaną rzeczywistą
+      przestrzenią osiedla Piastowskiego.
+      Klasyczny klimat Counter-Strike 1.6!
+    </p>
+    <a href="#mapa" class="button">POZNAJ MAPĘ</a>
+  </div>
+</div>
+
+<section id="mapa">
+  <h2>O mapie <span>de_piastowskie</span></h2>
+  <p class="description">
+    de_piastowskie to autorski projekt mapy do Counter-Strike 1.6.
+    Charakterystyczna zabudowa, osiedlowe otoczenie
+    i klimat klasycznych rozgrywek CS 1.6.
+    Projekt stworzony z pasji do tworzenia map i kultowej gry.
+  </p>
+  <div class="stats">
+    <div class="stat">
+      <strong>CS 1.6</strong>
+      <p>Silnik gry</p>
+    </div>
+    <div class="stat">
+      <strong>de_</strong>
+      <p>Typ mapy</p>
+    </div>
+    <div class="stat">
+      <strong>100%</strong>
+      <p>Autorski projekt</p>
+    </div>
+  </div>
+</section>
+
+<section id="autor">
+  <h2>Twórca <span>mapy</span></h2>
+  <p class="description">
+    Marcin Bagieński.
+    Pasjonat Counter-Strike 1.6, fotografii i tworzenia
+    własnych projektów.
+    de_piastowskie to połączenie pasji do gier
+    oraz kreatywnego projektowania przestrzeni.
+  </p>
+</section>
+
+<footer>
+  © 2026 Marcin Bagieński | de_piastowskie | Counter-Strike 1.6
+</footer>
+
+</body>
+</html>
