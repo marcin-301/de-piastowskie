@@ -4,152 +4,566 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="de_piastowskie. Autorska mapa Counter-Strike 1.6 stworzona przez Marcina Bagieńskiego. Historia projektu inspirowanego prawdziwym osiedlem Piastowskim.">
+<meta name="theme-color" content="#090b10">
 <title>de_piastowskie | Marcin Bagieński</title>
-<meta name="description" content="de_piastowskie. Autorska mapa do Counter-Strike 1.6 stworzona przez Marcina Bagieńskiego.">
+
 <style>
-* { box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
 body {
-  margin: 0;
-  background: #090b10;
-  color: #eee;
-  font-family: Arial, sans-serif;
+    background: #090b10;
+    color: #eeeeee;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
 }
+
+:root {
+    --red: #ed3030;
+    --dark: #090b10;
+    --panel: #151a24;
+    --muted: #a7adba;
+}
+
 header {
-  padding: 22px 8%;
-  background: #11151e;
-  border-bottom: 2px solid #e52b2b;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,16,23,0.96);
+    border-bottom: 2px solid var(--red);
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
-.logo { font-size: 25px; font-weight: bold; }
-.logo span { color: #ed3030; }
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
 nav a {
-  color: #ddd;
-  text-decoration: none;
-  margin-left: 22px;
+    color: #ddd;
+    text-decoration: none;
+    font-size: 15px;
+    transition: .2s;
 }
-nav a:hover { color: #ed3030; }
+
+nav a:hover {
+    color: var(--red);
+}
+
 .hero {
-  min-height: 570px;
-  padding: 50px 8%;
-  display: flex;
-  align-items: center;
-  background: linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.15)),
-  url('baner.png') center/cover no-repeat;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 8%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.25)),
+    url('baner.png') center 40% / cover no-repeat;
+    border-bottom: 1px solid #252b36;
 }
-.hero-content { max-width: 650px; }
+
+.hero-content {
+    max-width: 760px;
+}
+
 .tag {
-  color: #ff4545;
-  font-weight: bold;
-  letter-spacing: 3px;
+    color: var(--red);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 5px;
 }
-h1 { font-size: clamp(42px,7vw,76px); margin: 15px 0; }
-h1 span { color: #ed3030; }
-.hero p { font-size: 19px; line-height: 1.7; }
+
+.hero h1 {
+    font-size: clamp(48px, 8vw, 88px);
+    line-height: 1.1;
+    margin: 20px 0;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 20px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
 .button {
-  display: inline-block;
-  background: #d92323;
-  color: white;
-  padding: 15px 28px;
-  margin-top: 20px;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 5px;
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .2s;
 }
-.button:hover { background: #ff3939; }
-section { padding: 65px 8%; }
-h2 { font-size: 32px; }
-h2 span { color: #ed3030; }
-.description { max-width: 850px; line-height: 1.8; color: #bbb; }
+
+.button:hover {
+    background: #ff4848;
+    transform: translateY(-2px);
+}
+
+section {
+    padding: 90px 8%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--red);
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+h2 span {
+    color: var(--red);
+}
+
+.description {
+    max-width: 950px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.9;
+}
+
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-  gap: 18px;
-  margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
 }
+
 .stat {
-  background: #151a24;
-  padding: 25px;
-  border: 1px solid #303747;
-  border-radius: 8px;
+    background: var(--panel);
+    padding: 30px;
+    border: 1px solid #303747;
+    border-radius: 9px;
+    transition: .2s;
 }
-.stat strong { color: #ed3030; font-size: 25px; }
+
+.stat:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+
+.stat strong {
+    color: var(--red);
+    font-size: 29px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: #bbb;
+    font-size: 15px;
+}
+
+.history {
+    background: #10141d;
+    max-width: none;
+    border-top: 1px solid #252b36;
+    border-bottom: 1px solid #252b36;
+}
+
+.history-inner {
+    max-width: 1500px;
+    margin: auto;
+}
+
+.history-content {
+    max-width: 1000px;
+}
+
+.history-block {
+    margin-top: 45px;
+    padding-left: 28px;
+    border-left: 3px solid var(--red);
+}
+
+.history-block h3 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 14px;
+}
+
+.history-block p {
+    color: #b7bdc8;
+    font-size: 17px;
+    line-height: 1.95;
+    margin-bottom: 17px;
+}
+
+.quote {
+    margin-top: 50px;
+    padding: 30px;
+    background: #191e29;
+    border-left: 4px solid var(--red);
+    border-radius: 5px;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.6;
+}
+
+.quote span {
+    color: var(--red);
+}
+
+.author {
+    background: var(--dark);
+}
+
+.author-card {
+    max-width: 950px;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid #303747;
+    border-radius: 10px;
+}
+
+.author-card h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.author-card p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.author-name {
+    color: var(--red);
+    font-weight: bold;
+    margin-top: 22px;
+    font-size: 18px;
+}
+
 footer {
-  padding: 30px;
-  text-align: center;
-  color: #777;
-  background: #11151e;
-  border-top: 1px solid #303747;
+    background: #11151e;
+    border-top: 1px solid #303747;
+    padding: 35px 7%;
+    text-align: center;
+    color: #858b97;
+    font-size: 14px;
 }
-@media(max-width:600px) {
-  header { flex-direction: column; gap: 18px; }
-  nav a { margin: 0 8px; }
-  .hero { min-height: 480px; }
+
+footer strong {
+    color: white;
+}
+
+footer span {
+    color: var(--red);
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 55px 7%;
+        background-position: 55% center;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .history {
+        padding: 65px 7%;
+    }
+
+    .history-block {
+        padding-left: 18px;
+    }
+
+    .history-block p {
+        font-size: 16px;
+    }
+
+    .quote {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">CS <span>1.6</span> MAPS</div>
-  <nav>
-    <a href="#home">Start</a>
-    <a href="#mapa">Mapa</a>
-    <a href="#autor">Autor</a>
-  </nav>
+    <div class="logo">CS <span>1.6</span> MAPS</div>
+
+    <nav>
+        <a href="#home">Start</a>
+        <a href="#mapa">O mapie</a>
+        <a href="#historia">Historia</a>
+        <a href="#autor">Autor</a>
+    </nav>
 </header>
 
 <div class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">COUNTER-STRIKE 1.6</div>
-    <h1>de_<span>piastowskie</span></h1>
-    <p>
-      Poznaj autorską mapę inspirowaną rzeczywistą
-      przestrzenią osiedla Piastowskiego.
-      Klasyczny klimat Counter-Strike 1.6!
-    </p>
-    <a href="#mapa" class="button">POZNAJ MAPĘ</a>
-  </div>
+    <div class="hero-content">
+        <div class="tag">COUNTER-STRIKE 1.6</div>
+
+        <h1>de_<span>piastowskie</span></h1>
+
+        <p>
+            Prawdziwe osiedle. Prawdziwe wspomnienia.
+            Jedna gra, która połączyła nas na lata.
+            Poznaj autorską mapę inspirowaną osiedlem Piastowskim.
+        </p>
+
+        <a href="#historia" class="button">POZNAJ HISTORIĘ PROJEKTU</a>
+    </div>
 </div>
 
 <section id="mapa">
-  <h2>O mapie <span>de_piastowskie</span></h2>
-  <p class="description">
-    de_piastowskie to autorski projekt mapy do Counter-Strike 1.6.
-    Charakterystyczna zabudowa, osiedlowe otoczenie
-    i klimat klasycznych rozgrywek CS 1.6.
-    Projekt stworzony z pasji do tworzenia map i kultowej gry.
-  </p>
-  <div class="stats">
-    <div class="stat">
-      <strong>CS 1.6</strong>
-      <p>Silnik gry</p>
+    <div class="section-label">PROJEKT MAPY</div>
+
+    <h2>O mapie <span>de_piastowskie</span></h2>
+
+    <p class="description">
+        de_piastowskie to autorski projekt mapy do Counter-Strike 1.6,
+        inspirowany rzeczywistym osiedlem Piastowskim.
+        Charakterystyczna zabudowa, otoczenie i przestrzeń,
+        którą można było przenieść ze świata rzeczywistego
+        prosto do kultowej gry.
+        Projekt powstał z pasji do tworzenia map,
+        zamiłowania do Counter-Strike 1.6 oraz sentymentu
+        do miejsca, które ma swoją historię.
+    </p>
+
+    <div class="stats">
+
+        <div class="stat">
+            <strong>CS 1.6</strong>
+            <p>Gra, która towarzyszy mi od lat szkolnych.</p>
+        </div>
+
+        <div class="stat">
+            <strong>de_</strong>
+            <p>Autorska mapa inspirowana prawdziwym osiedlem.</p>
+        </div>
+
+        <div class="stat">
+            <strong>2026</strong>
+            <p>Rok realizacji projektu od podstaw.</p>
+        </div>
+
     </div>
-    <div class="stat">
-      <strong>de_</strong>
-      <p>Typ mapy</p>
-    </div>
-    <div class="stat">
-      <strong>100%</strong>
-      <p>Autorski projekt</p>
-    </div>
-  </div>
 </section>
 
-<section id="autor">
-  <h2>Twórca <span>mapy</span></h2>
-  <p class="description">
-    Marcin Bagieński.
-    Pasjonat Counter-Strike 1.6, fotografii i tworzenia
-    własnych projektów.
-    de_piastowskie to połączenie pasji do gier
-    oraz kreatywnego projektowania przestrzeni.
-  </p>
+<div class="history" id="historia">
+    <div class="history-inner">
+        <section class="history-content">
+
+            <div class="section-label">OD WSPOMNIEŃ DO RZECZYWISTOŚCI</div>
+
+            <h2>Historia powstania <span>de_piastowskie</span></h2>
+
+            <div class="history-block">
+                <h3>Wszystko zaczęło się od gry...</h3>
+
+                <p>
+                    Counter-Strike 1.6 to dla mnie coś znacznie więcej
+                    niż tylko gra komputerowa. To kawałek mojego
+                    dzieciństwa, młodości i wspomnień, które mimo
+                    upływu lat wciąż pozostają żywe.
+                </p>
+
+                <p>
+                    Moja przygoda z tą grą rozpoczęła się jeszcze
+                    w latach szkolnych. Pamiętam czasy, kiedy
+                    spotykaliśmy się w kafejkach internetowych,
+                    żeby wspólnie grać, rywalizować i spędzać
+                    godziny przed monitorami. To były czasy,
+                    w których liczyła się przede wszystkim
+                    dobra zabawa, znajomi i kolejna rozgrywka.
+                </p>
+            </div>
+
+            <div class="history-block">
+                <h3>Osiedle Piastowskie i rozgrywki LAN</h3>
+
+                <p>
+                    Później przyszedł kolejny etap.
+                    Przenieśliśmy naszą pasję na osiedle Piastowskie.
+                    Zaczęły się rozgrywki przez sieć LAN.
+                </p>
+
+                <p>
+                    Kombinowaliśmy na różne sposoby, jak połączyć
+                    nasze domy w jedną sieć, żeby móc grać razem.
+                    Nie zawsze było to proste, ale nie brakowało
+                    nam pomysłów, cierpliwości i determinacji.
+                    Chcieliśmy po prostu grać razem.
+                </p>
+
+                <p>
+                    Wspólne granie, kombinowanie z połączeniami
+                    sieciowymi i emocje towarzyszące kolejnym
+                    rozgrywkom stały się częścią naszych wspomnień.
+                </p>
+            </div>
+
+            <div class="history-block">
+                <h3>Pomysł, który czekał na swój moment</h3>
+
+                <p>
+                    Już wiele lat temu pojawiła się w mojej głowie
+                    myśl, aby stworzyć mapę inspirowaną miejscem,
+                    które tak dobrze znałem.
+                </p>
+
+                <p>
+                    Osiedle Piastowskie miało dla mnie szczególne
+                    znaczenie, dlatego pomysł przeniesienia jego
+                    charakterystycznej zabudowy i otoczenia
+                    do świata Counter-Strike 1.6 wydawał się
+                    czymś wyjątkowym.
+                </p>
+
+                <p>
+                    Przez lata był to jednak tylko pomysł.
+                    Taki, który gdzieś pozostawał z tyłu głowy
+                    i czekał na odpowiedni moment.
+                </p>
+            </div>
+
+            <div class="history-block">
+                <h3>Rok 2026. Pomysł staje się rzeczywistością.</h3>
+
+                <p>
+                    W 2026 roku postanowiłem w końcu zrealizować
+                    ten projekt. Od podstaw rozpocząłem tworzenie
+                    mapy de_piastowskie, odwzorowując rzeczywiste
+                    osiedle Piastowskie i przenosząc jego
+                    charakterystyczne elementy do świata gry.
+                </p>
+
+                <p>
+                    To nie był przypadkowy projekt ani zwykła
+                    próba stworzenia kolejnej mapy. Była to
+                    realizacja pomysłu, który dojrzewał we mnie
+                    przez wiele lat.
+                </p>
+
+                <p>
+                    Każdy kolejny etap tworzenia przybliżał mnie
+                    do celu, jakim było połączenie rzeczywistego
+                    miejsca z wirtualnym światem gry, która
+                    towarzyszyła mi od najmłodszych lat.
+                </p>
+            </div>
+
+            <div class="history-block">
+                <h3>Coś więcej niż mapa</h3>
+
+                <p>
+                    Dzisiaj de_piastowskie jest dla mnie czymś
+                    więcej niż projektem stworzonym do
+                    Counter-Strike 1.6.
+                </p>
+
+                <p>
+                    To powrót do czasów szkolnych, kafejek
+                    internetowych, osiedlowych rozgrywek LAN
+                    i wspólnych chwil spędzonych z ludźmi,
+                    których łączyła ta sama pasja.
+                </p>
+
+                <p>
+                    Miejsce, które kiedyś było częścią naszej
+                    codzienności, otrzymało swoje drugie życie
+                    w wirtualnym świecie.
+                </p>
+            </div>
+
+            <div class="quote">
+                Pomysł narodził się wiele lat temu.
+                W 2026 roku stał się rzeczywistością.
+                <br><br>
+                <span>Bo niektóre pasje nigdy nie przemijają.
+                Czasami po prostu czekają na swój moment.</span>
+            </div>
+
+        </section>
+    </div>
+</div>
+
+<section class="author" id="autor">
+    <div class="section-label">CZŁOWIEK STOJĄCY ZA PROJEKTEM</div>
+
+    <h2>Twórca <span>mapy</span></h2>
+
+    <div class="author-card">
+        <h3>Marcin Bagieński</h3>
+
+        <p>
+            Pasjonat Counter-Strike 1.6, fotografii i tworzenia
+            własnych projektów. de_piastowskie to połączenie
+            wspomnień z młodości, zainteresowania technologią
+            i chęci realizowania pomysłów, które przez lata
+            pozostawały tylko w głowie.
+        </p>
+
+        <div class="author-name">
+            Twórca mapy de_piastowskie
+        </div>
+    </div>
 </section>
 
 <footer>
-  © 2026 Marcin Bagieński | de_piastowskie | Counter-Strike 1.6
+    <strong>CS <span>1.6</span> MAPS</strong>
+    <p>de_piastowskie | Marcin Bagieński</p>
+    <p>© 2026 Wszystkie prawa zastrzeżone.</p>
+    <p>Stworzone z pasji do Counter-Strike 1.6.</p>
 </footer>
 
 </body>
